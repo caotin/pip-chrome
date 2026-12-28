@@ -1,3 +1,9 @@
+// Copyright 2018, 2025 Google LLC
+// Copyright 2026 caotin
+// SPDX-License-Identifier: Apache-2.0
+//
+// Adapted from Google's Picture-in-Picture extension and modified. See NOTICE.
+
 // PiP content script, runs in every frame. Needs src/pick.js loaded first.
 // Only `var`/function declarations at top level so a re-injection doesn't throw.
 
@@ -200,7 +206,7 @@ function setupHoverButton() {
     host.style.left = Math.min(r.right, innerWidth) - SIZE - INSET + 'px';
     host.style.top = Math.max(r.top, 0) + TOP + 'px';
     btn.title = target === pipVideo()
-      ? 'Thoát Picture-in-Picture'
+      ? 'Exit Picture-in-Picture'
       : 'Picture-in-Picture';
   }
 

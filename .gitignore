@@ -1,0 +1,19 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dependencies and logs
+node_modules/
+*.log
+
+# Extension packages and signing keys
+dist/
+*.zip
+*.crx
+*.pem
+
+# Local settings
+.env*
+.claude/settings.local.json

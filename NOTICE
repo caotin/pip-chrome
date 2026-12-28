@@ -1,0 +1,9 @@
+Picture-in-Picture for Any Video
+Copyright 2026 caotin
+
+This product includes software developed by Google LLC:
+"Picture-in-Picture Extension (by Google)"
+https://github.com/GoogleChromeLabs/picture-in-picture-chrome-extension
+Copyright 2018, 2025 Google LLC, licensed under the Apache License, Version 2.0.
+
+src/background.js and src/content.js contain code adapted from that project.

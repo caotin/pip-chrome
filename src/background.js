@@ -1,3 +1,9 @@
+// Copyright 2018, 2025 Google LLC
+// Copyright 2026 caotin
+// SPDX-License-Identifier: Apache-2.0
+//
+// Adapted from Google's Picture-in-Picture extension and modified. See NOTICE.
+
 // Icon click / Alt+P → toggle PiP in the tab. Context menu → auto PiP setting.
 
 importScripts('/src/pick.js'); // rankVideos
@@ -57,7 +63,7 @@ async function applyAutoPip(autoPip) {
   await chrome.action.setBadgeBackgroundColor({ color: '#1877F2' });
   await chrome.action.setBadgeText({ text: autoPip ? '★' : '' });
   await chrome.action.setTitle({
-    title: `Picture-in-Picture (Alt+P) — tự bật khi chuyển tab: ${autoPip ? 'bật' : 'tắt'}`,
+    title: `Picture-in-Picture (Alt+P) — automatic mode ${autoPip ? 'on' : 'off'}`,
   });
 }
 
@@ -67,7 +73,7 @@ chrome.runtime.onInstalled.addListener(async () => {
     chrome.contextMenus.create({
       id: 'autoPip',
       contexts: ['action'],
-      title: 'Tự bật PiP khi chuyển tab',
+      title: 'Automatic Picture-in-Picture when switching tabs',
       type: 'checkbox',
       checked: autoPip,
     });
