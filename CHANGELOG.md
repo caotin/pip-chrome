@@ -2,6 +2,21 @@
 
 Notable changes to this project are recorded here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## [1.1.2] - 2026-12-28
+
+### Fixed
+
+- The button on the video now also appears when a site's player is in fullscreen, and hides when the pointer rests.
+- Automatic mode no longer replaces a site's own automatic Picture-in-Picture.
+
+### Changed
+
+- After turning automatic mode on, pages opened while it was off need a reload.
+
+### Removed
+
+- The outdated implementation plan for the original Facebook-only version.
+
 ## [1.1.1] - 2026-12-28
 
 ### Added
