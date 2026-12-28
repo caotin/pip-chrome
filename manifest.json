@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Picture-in-Picture cho mọi video",
+  "version": "1.1.0",
+  "description": "Xem video YouTube, Facebook và mọi trang có video bằng Picture-in-Picture: chọn đúng video đang xem, nút PiP trên video, tự bật khi chuyển tab.",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Picture-in-Picture (Alt+P)",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+P", "mac": "Alt+P", "windows": "Alt+P", "linux": "Alt+P", "chromeos": "Alt+P" }
+    }
+  },
+  "background": { "service_worker": "src/background.js" },
+  "permissions": ["scripting", "storage", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/pick.js", "src/content.js"],
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
