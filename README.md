@@ -24,10 +24,10 @@ The extension is installed from source:
    ```
 
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the `pip-chrome` folder (the one containing `manifest.json`).
+3. Click **Load unpacked** and select the project folder, the one containing `manifest.json` (`pip-chrome`, or `pip-chrome-main` if you downloaded the ZIP).
 4. Reload any tabs that were already open.
 
-To update, run `git pull`, then click the reload button on the extension's card in `chrome://extensions`.
+To update, run `git pull` (or download the ZIP again and replace the folder's contents), then click the reload button on the extension's card in `chrome://extensions`.
 
 > [!NOTE]
 > Google's own Picture-in-Picture extension also uses <kbd>Alt</kbd>+<kbd>P</kbd>. If you have both, disable Google's or change a shortcut at `chrome://extensions/shortcuts`.
@@ -43,6 +43,8 @@ To update, run `git pull`, then click the reload button on the extension's card 
 ### Good to know
 
 - Chrome decides when automatic mode may run. The video usually has to be playing with sound, on a site you often watch or one you have allowed to enter Picture-in-Picture automatically in Chrome's site settings.
+- Sites with their own automatic Picture-in-Picture keep it.
+- If you turn automatic mode on, reload pages that were opened while it was off.
 - In feeds and on regular video pages, the floating window stays on the video you chose.
 - Extensions cannot run on `chrome://` pages or in the Chrome Web Store.
 
@@ -69,6 +71,7 @@ node --test tests/*.test.js
 | --- | --- |
 | `manifest.json` | Extension manifest |
 | `src/background.js` | Toolbar icon, shortcut and right-click menu |
+| `src/autoPip.js` | Automatic mode |
 | `src/content.js` | Picture-in-Picture, follow mode and the hover button |
 | `src/pick.js` | Rules for choosing a video |
 | `tests/` | Unit tests |

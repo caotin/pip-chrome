@@ -59,7 +59,27 @@ chrome.action.onClicked.addListener(async (tab) => {
   }
 });
 
+// Registered on demand instead of in the manifest, so that src/autoPip.js can set
+// its handler at once, without waiting to read the setting.
+async function registerAutoPip(autoPip) {
+  const ids = ['autoPip'];
+  const registered = (await chrome.scripting.getRegisteredContentScripts({ ids })).length > 0;
+  if (autoPip && !registered) {
+    await chrome.scripting.registerContentScripts([{
+      id: 'autoPip',
+      js: ['src/autoPip.js'],
+      matches: ['<all_urls>'],
+      allFrames: true,
+      matchOriginAsFallback: true,
+      runAt: 'document_start',
+    }]);
+  } else if (!autoPip && registered) {
+    await chrome.scripting.unregisterContentScripts({ ids });
+  }
+}
+
 async function applyAutoPip(autoPip) {
+  await registerAutoPip(autoPip);
   await chrome.action.setBadgeBackgroundColor({ color: '#1877F2' });
   await chrome.action.setBadgeText({ text: autoPip ? '★' : '' });
   await chrome.action.setTitle({

@@ -3,6 +3,9 @@
 > **Update 2026-12-27 (v1.1.0):** scope widened at the user's request to every site with
 > video (`<all_urls>`). This replaces the "facebook.com only" goals, non-goals and
 > permission limits below.
+>
+> **Update 2026-12-28 (v1.1.2):** auto PiP moved from `content.js` to `autoPip.js`, which
+> runs at document_start so that a site's own handler takes priority.
 
 ## Intent
 A Chrome extension (MV3) that does what Google's "Picture-in-Picture Extension" does,

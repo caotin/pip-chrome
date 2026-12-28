@@ -102,41 +102,12 @@ function fbPipInit() {
     );
   });
 
-  // --- Auto PiP when switching tabs -------------------------------------
-  var autoPipSet = false;
-  function setAutoPip(on) {
-    // Never clear a handler we didn't set: the site may have its own (Meet...).
-    if (!on && !autoPipSet) return;
-    autoPipSet = on;
-    try {
-      navigator.mediaSession.setActionHandler(
-        'enterpictureinpicture',
-        on
-          ? function () {
-              var v = pickVideo();
-              if (v) enterPip(v);
-            }
-          : null
-      );
-    } catch (e) {
-      fbPipLog(e); // action not supported in this Chrome version
-    }
-  }
-  if (self.chrome && chrome.storage) {
-    chrome.storage.local.get({ autoPip: true }, function (r) {
-      setAutoPip(r.autoPip);
-    });
-    chrome.storage.onChanged.addListener(function (changes) {
-      if (changes.autoPip) setAutoPip(changes.autoPip.newValue);
-    });
-  }
-
   setupHoverButton();
 }
 
 // --- Hover button ---------------------------------------------------------
-// One shared button in a closed shadow root, outside the site's app root,
-// so the site's CSS and click handlers never see it. Players cover videos
+// One shared button in a closed shadow root, outside the site's app root (except
+// in fullscreen), so the site's CSS and click handlers don't affect it. Players cover videos
 // with overlay divs, so the video under the pointer is found with
 // elementsFromPoint instead of hover events on the video itself.
 function setupHoverButton() {
@@ -200,6 +171,16 @@ function setupHoverButton() {
     return videoAtPoint(items, x, y, MIN_W, MIN_H) || null;
   }
 
+  // Chrome only shows and allows clicks on the fullscreen element's own content.
+  // A bare fullscreen <video> can't hold the button; Alt+P still works there.
+  function buttonParent() {
+    var el = document.fullscreenElement;
+    while (el && el.shadowRoot && el.shadowRoot.fullscreenElement) {
+      el = el.shadowRoot.fullscreenElement;
+    }
+    return el && !(el instanceof HTMLVideoElement) ? el : document.documentElement;
+  }
+
   function place() {
     if (!target || !target.isConnected) return hide();
     var r = target.getBoundingClientRect();
@@ -215,7 +196,8 @@ function setupHoverButton() {
     hideTimer = 0;
     target = video;
     // Added only when needed, so pages without video are left untouched.
-    if (!host.isConnected) document.documentElement.appendChild(host);
+    var parent = buttonParent();
+    if (host.parentNode !== parent) parent.appendChild(host);
     host.style.display = 'block';
     place();
   }
@@ -235,7 +217,8 @@ function setupHoverButton() {
     pending = false;
     var v = videoAt(lastX, lastY);
     if (v) show(v);
-    else scheduleHide();
+    // In fullscreen, also hide when the pointer rests on the video.
+    if (!v || (document.fullscreenElement && !host.matches(':hover'))) scheduleHide();
   }
 
   document.addEventListener(
@@ -257,6 +240,11 @@ function setupHoverButton() {
   addEventListener('scroll', function () {
     if (target) place();
   }, { capture: true, passive: true });
+  // Take the button out of the site's player when leaving fullscreen.
+  document.addEventListener('fullscreenchange', function () {
+    hide();
+    host.remove();
+  });
   addEventListener('resize', function () {
     if (target) place();
   });
